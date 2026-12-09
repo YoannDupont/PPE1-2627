@@ -48,7 +48,8 @@ do
     lineno=$(expr $lineno + 1)
 done < "$FICHIER"
 
-echo -e "</body>
+echo -e "</table>
+</body>
 </html>"
 
 rm ./.data.tmp
