@@ -9,7 +9,14 @@ FICHIER=$1
 
 lineno=1  # le numéro de ligne du fichier URL
 
-echo -e "numéro\tURL\tcode HTTP\tencodage\tnombre mots"
+echo -e "<html>
+<head>
+    <meta charset=\"UTF-8\">
+</head>
+<body>"
+
+echo -e "<table>
+    <tr><th>numéro</th><th>URL</th><th>code HTTP</th><th>encodage</th><th>nombre mots</th></tr>"
 
 while read -r URL;
 do
@@ -36,9 +43,12 @@ do
     # on utilise lynx sur le fichier local pour récupérer le texte de la page
     nb_mots=$(cat ./.data.tmp | lynx -dump -nolist -stdin | wc -w)
 
-    echo -e "${lineno}\t${URL}\t${http_code}\t${encoding}\t${nb_mots}"
+    echo -e "<tr><td>${lineno}</td><td>${URL}</td><td>${http_code}</td><td>${encoding}</td><td>${nb_mots}</td></tr>"
 
     lineno=$(expr $lineno + 1)
 done < "$FICHIER"
+
+echo -e "</body>
+</html>"
 
 rm ./.data.tmp
